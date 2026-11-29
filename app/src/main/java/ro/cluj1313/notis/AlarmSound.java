@@ -78,7 +78,7 @@ final class AlarmSound {
     static synchronized void play(Context c, String k, boolean loop, long maxMs) { play(c, k, loop, maxMs, false); }
     /** preview = the explicit "Test" button: plays at the chosen volume even on silent */
     static synchronized void play(Context c, String k, boolean loop, long maxMs, boolean preview) {
-        stop();
+        silence(false); /* do not drop the foreground notification that just started this ring */
         c = c.getApplicationContext();
         if (!preview) { int md = mode(c); if (md != 0) { if (md == 1) { vibrate(c, loop); H.postDelayed(STOP, Math.min(maxMs, 60000)); } return; } }
         final float g = gain(vol(c));
@@ -98,11 +98,13 @@ final class AlarmSound {
         }
     }
     private static void fallbackRing(Context c) { play(c, "b:clopotel", true, 180000); }
-    static synchronized void stop() {
+    /** Stop the player. quitRing removes the alarm notification; false while RingService is the one starting playback (stop() there deleted the notification the moment the sound began, so nothing was left on the lock screen). */
+    static synchronized void silence(boolean quitRing) {
         H.removeCallbacks(STOP);
         if (vib != null) { try { vib.cancel(); } catch (Exception ignored) {} vib = null; }
         if (mp != null) { try { mp.stop(); } catch (Exception ignored) {} try { mp.release(); } catch (Exception ignored) {} mp = null; }
-        RingService.quit();
+        if (quitRing) RingService.quit();
     }
+    static synchronized void stop() { silence(true); }
     static boolean playing() { return mp != null; }
 }
