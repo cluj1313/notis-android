@@ -34,8 +34,17 @@ public class NewsReceiver extends BroadcastReceiver {
         am.cancel(pi(c));
         if (p(c).getBoolean("on", false)) am.setInexactRepeating(AlarmManager.ELAPSED_REALTIME, android.os.SystemClock.elapsedRealtime() + AlarmManager.INTERVAL_HOUR, 6 * AlarmManager.INTERVAL_HOUR, pi(c));
     }
-    /** web marks ids seen in-app so they are not notified again */
-    static void seen(Context c, String id) { if (id == null) return; Set<String> s = new HashSet<>(p(c).getStringSet("seen", new HashSet<>())); s.add(id); p(c).edit().putStringSet("seen", s).apply(); }
+    /** web marks ids seen in-app and drops the notification, so the home-screen badge goes away */
+    static void seen(Context c, String id) {
+        if (id == null || id.isEmpty()) return;
+        Set<String> s = new HashSet<>(p(c).getStringSet("seen", new HashSet<>()));
+        s.add(id);
+        p(c).edit().putStringSet("seen", s).apply();
+        try {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null) nm.cancel("news", id.hashCode());
+        } catch (Exception ignored) {}
+    }
 
     @Override public void onReceive(Context c, Intent i) { final PendingResult r = goAsync(); poll(c.getApplicationContext(), r); }
 
