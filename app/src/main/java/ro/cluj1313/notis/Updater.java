@@ -63,10 +63,13 @@ final class Updater {
     }
 
     /** On launch and on every resume, throttled to once per hour. */
-    static void check(final Activity a) {
+    static void check(final Activity a) { check(a, false); }
+    /** force skips the one-hour wait, so Setări → update acum always looks. */
+    static void check(final Activity a, boolean force) {
         if (BuildConfig.PLAY) return; /* Google Play build: updates come only from Play (no self-update) */
         long last = Store.sp(a).getLong("updChk", 0), now = System.currentTimeMillis();
-        if (asking || (now - last < 3600L * 1000 && now >= last)) return;
+        if (!force && (asking || (now - last < 3600L * 1000 && now >= last))) return;
+        if (force) asking = false;
         Store.sp(a).edit().putLong("updChk", now).apply();
         new Thread(() -> {
             try {

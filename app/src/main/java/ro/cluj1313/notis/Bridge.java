@@ -144,11 +144,11 @@ final class Bridge {
     @JavascriptInterface public void bioClear() { if (!MainActivity.trusted) return; BioLock.clear(ctx); }
     @JavascriptInterface public boolean bioAuth(String k, String title, String neg) { final MainActivity m = MainActivity.cur; if (!MainActivity.trusted || m == null || !BioLock.has(ctx, k)) return false; m.runOnUiThread(() -> BioLock.auth(m, k, title, neg)); return true; }
     /* 2.5.1 */
-    @JavascriptInterface public void updCheck() { final MainActivity m = MainActivity.cur; if (!MainActivity.trusted || m == null) return; m.runOnUiThread(() -> { Store.sp(m).edit().putLong("updChk", 0).apply(); Updater.check(m); }); }
+    @JavascriptInterface public void updCheck() { final MainActivity m = MainActivity.cur; if (!MainActivity.trusted || m == null) return; m.runOnUiThread(() -> { Store.sp(m).edit().putLong("updChk", 0).commit(); Updater.check(m, true); }); }
     @JavascriptInterface public void newsSet(boolean on, String lang) { if (!MainActivity.trusted) return; NewsReceiver.set(ctx, on, lang); }
     @JavascriptInterface public void newsSeen(String id) { if (!MainActivity.trusted) return; NewsReceiver.seen(ctx, id); }
     @JavascriptInterface public boolean isNative() { if (!MainActivity.trusted) return false; return true; }
-    @JavascriptInterface public void leave() { if (!MainActivity.trusted) return; final MainActivity m = MainActivity.cur; if (m != null) m.runOnUiThread(() -> m.moveTaskToBack(true)); }
+    @JavascriptInterface public void leave() { if (!MainActivity.trusted) return; final MainActivity m = MainActivity.cur; if (m == null) return; m.runOnUiThread(() -> m.getWindow().getDecorView().postDelayed(() -> { m.moveTaskToBack(true); m.getWindow().getDecorView().postDelayed(() -> { if (!m.isFinishing() && m.hasWindowFocus()) { if (android.os.Build.VERSION.SDK_INT >= 21) m.finishAndRemoveTask(); else m.finishAffinity(); } }, 450); }, 80)); }
     @JavascriptInterface public String pinQr(String name, String b64) { if (!MainActivity.trusted || b64 == null || b64.length() > 2500000) return "";
         byte[] png; try { png = Base64.decode(b64, Base64.DEFAULT); } catch (Exception e) { return ""; }
         if (png == null || png.length < 32) return "";
