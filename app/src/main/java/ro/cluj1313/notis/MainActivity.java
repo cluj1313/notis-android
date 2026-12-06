@@ -110,6 +110,7 @@ public class MainActivity extends androidx.fragment.app.FragmentActivity {
             });
         }
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onCloseWindow(WebView w) { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 21) finishAndRemoveTask(); else finishAffinity(); }); }
             /* microphone for in-note voice recordings: only for Notis itself, only audio, after the Android runtime permission */
             @Override public void onPermissionRequest(final android.webkit.PermissionRequest r) {
                 runOnUiThread(() -> {

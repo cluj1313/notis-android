@@ -148,7 +148,7 @@ final class Bridge {
     @JavascriptInterface public void newsSet(boolean on, String lang) { if (!MainActivity.trusted) return; NewsReceiver.set(ctx, on, lang); }
     @JavascriptInterface public void newsSeen(String id) { if (!MainActivity.trusted) return; NewsReceiver.seen(ctx, id); }
     @JavascriptInterface public boolean isNative() { if (!MainActivity.trusted) return false; return true; }
-    @JavascriptInterface public void leave() { if (!MainActivity.trusted) return; final MainActivity m = MainActivity.cur; if (m == null) return; m.runOnUiThread(() -> m.getWindow().getDecorView().postDelayed(() -> { m.moveTaskToBack(true); m.getWindow().getDecorView().postDelayed(() -> { if (!m.isFinishing() && m.hasWindowFocus()) { if (android.os.Build.VERSION.SDK_INT >= 21) m.finishAndRemoveTask(); else m.finishAffinity(); } }, 450); }, 80)); }
+    @JavascriptInterface public void leave() { if (!MainActivity.trusted) return; final MainActivity m = MainActivity.cur; if (m == null) return; m.runOnUiThread(() -> { if (android.os.Build.VERSION.SDK_INT >= 21) m.finishAndRemoveTask(); else m.finishAffinity(); }); }
     @JavascriptInterface public String pinQr(String name, String b64) { if (!MainActivity.trusted || b64 == null || b64.length() > 2500000) return "";
         byte[] png; try { png = Base64.decode(b64, Base64.DEFAULT); } catch (Exception e) { return ""; }
         if (png == null || png.length < 32) return "";
