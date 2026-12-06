@@ -4,6 +4,8 @@
     <string name="app_name">Notis</string>
     <string name="w_list_label">Notis · List</string>
     <string name="w_notes_label">Notis · Notes</string>
+    <string name="w_qr_label">Notis · QR</string>
+    <string name="w_qr_desc">One QR code, big enough to scan from the home screen.</string>
     <string name="widget_desc">Your shopping checklist: tick, add and delete right from the home screen.</string>
     <string name="notes_desc">The notes of one tab, with an alarm on each.</string>
     <string name="cfg_label">Notis widget</string>

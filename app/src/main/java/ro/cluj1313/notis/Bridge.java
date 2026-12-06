@@ -8,6 +8,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
+import android.util.Base64;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -147,6 +148,15 @@ final class Bridge {
     @JavascriptInterface public void newsSet(boolean on, String lang) { if (!MainActivity.trusted) return; NewsReceiver.set(ctx, on, lang); }
     @JavascriptInterface public void newsSeen(String id) { if (!MainActivity.trusted) return; NewsReceiver.seen(ctx, id); }
     @JavascriptInterface public boolean isNative() { if (!MainActivity.trusted) return false; return true; }
+    @JavascriptInterface public void leave() { if (!MainActivity.trusted) return; final MainActivity m = MainActivity.cur; if (m != null) m.runOnUiThread(() -> m.moveTaskToBack(true)); }
+    @JavascriptInterface public String pinQr(String name, String b64) { if (!MainActivity.trusted || b64 == null || b64.length() > 2500000) return "";
+        byte[] png; try { png = Base64.decode(b64, Base64.DEFAULT); } catch (Exception e) { return ""; }
+        if (png == null || png.length < 32) return "";
+        QrWidget.save(ctx, name == null ? "QR" : name, png);
+        if (android.os.Build.VERSION.SDK_INT >= 26 && android.appwidget.AppWidgetManager.getInstance(ctx).isRequestPinAppWidgetSupported()) {
+            final MainActivity m = MainActivity.cur; if (m != null) m.runOnUiThread(() -> QrWidget.pin(m)); return "ask"; }
+        return "saved";
+    }
     @JavascriptInterface public String version() { if (!MainActivity.trusted) return ""; try { return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }
     /* 2.22.0: install source for the anonymous counter (apk|play) */
     @JavascriptInterface public boolean isPlay() { return BuildConfig.PLAY; }

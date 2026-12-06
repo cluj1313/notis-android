@@ -83,6 +83,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/notes_widget_info" />
         </receiver>
+        <receiver android:name=".QrWidget" android:exported="true" android:label="@string/w_qr_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/qr_widget_info" />
+        </receiver>
         <receiver android:name=".SecWidget$Med" android:exported="true" android:label="@string/h_med">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/sw_med_info" />

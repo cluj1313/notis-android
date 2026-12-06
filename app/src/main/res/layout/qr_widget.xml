@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/q_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:background="#FFFFFF" android:padding="8dp">
+    <ImageView android:id="@+id/q_img" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:scaleType="fitCenter" android:contentDescription="@string/w_qr_label" />
+    <TextView android:id="@+id/q_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#111111" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>
