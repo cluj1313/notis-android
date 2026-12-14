@@ -9,6 +9,8 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
 import android.util.Base64;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -156,6 +158,29 @@ final class Bridge {
         if (android.os.Build.VERSION.SDK_INT >= 26 && android.appwidget.AppWidgetManager.getInstance(ctx).isRequestPinAppWidgetSupported()) {
             final MainActivity m = MainActivity.cur; if (m != null) m.runOnUiThread(() -> QrWidget.pin(m)); return "ask"; }
         return "saved";
+    }
+    /* store cards for the home-screen list; kept after the vault locks so a cashier can scan */
+    @JavascriptInterface public void saveLoy(String json) { if (!MainActivity.trusted || json == null || json.length() > 4000000) return;
+        try {
+            JSONArray a = new JSONObject(json).optJSONArray("rows"); if (a == null) a = new JSONArray();
+            File dir = new File(ctx.getFilesDir(), "loy"); if (!dir.isDirectory() && !dir.mkdirs()) return;
+            JSONArray slim = new JSONArray(); java.util.HashSet<String> keep = new java.util.HashSet<>();
+            for (int i = 0; i < a.length() && i < 40; i++) {
+                JSONObject r = a.optJSONObject(i); if (r == null) continue;
+                String id = r.optString("id").replaceAll("[^A-Za-z0-9_\\-]", ""); if (id.length() == 0) continue;
+                String png = r.optString("png");
+                if (png.length() > 0 && png.length() < 200000) {
+                    byte[] b = Base64.decode(png, Base64.DEFAULT);
+                    if (b != null && b.length > 32) { FileOutputStream o = new FileOutputStream(new File(dir, id + ".png")); o.write(b); o.close(); }
+                }
+                keep.add(id);
+                slim.put(new JSONObject().put("id", id).put("n", r.optString("n").length() > 40 ? r.optString("n").substring(0, 40) : r.optString("n")).put("code", r.optString("code")).put("fmt", r.optString("fmt")));
+            }
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) { String n = f.getName(); if (n.endsWith(".png") && !keep.contains(n.substring(0, n.length() - 4))) f.delete(); }
+            ctx.getSharedPreferences("loy_widget", 0).edit().putString("rows", slim.toString()).commit();
+            LoyWidget.refresh(ctx);
+        } catch (Exception ignored) {}
     }
     @JavascriptInterface public String version() { if (!MainActivity.trusted) return ""; try { return ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }
     /* 2.22.0: install source for the anonymous counter (apk|play) */

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loy_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF" android:orientation="vertical" android:gravity="center" android:padding="20dp">
+    <TextView android:id="@+id/loy_name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#111111" android:textSize="22sp" android:textStyle="bold" android:maxLines="2" />
+    <ImageView android:id="@+id/loy_img" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="16dp" android:layout_marginBottom="12dp" android:scaleType="fitCenter" android:contentDescription="@string/h_loy" />
+    <TextView android:id="@+id/loy_code" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#111111" android:textSize="18sp" android:letterSpacing="0.06" />
+</LinearLayout>
