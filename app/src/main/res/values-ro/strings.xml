@@ -103,7 +103,7 @@
     <string name="sw_desc_crm">Mementourile și contactele din CRM.</string>
     <string name="w_loy_label">Notis · Carduri</string>
     <string name="h_loy">Carduri</string>
-    <string name="sw_desc_loy">Cardurile de magazin, mari, de scanat la casă.</string>
+    <string name="sw_desc_loy">Carduri de magazin și farmacie. Cele protejate se deschid cu amprentă, PIN sau model.</string>
     <string name="loy_empty">Deschide Notis și deblochează Parole o dată.</string>
     <string name="sw_home">Acasă</string>
     <string name="sw_firm">Firmă</string>

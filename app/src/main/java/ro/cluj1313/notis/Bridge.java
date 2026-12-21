@@ -168,13 +168,16 @@ final class Bridge {
             for (int i = 0; i < a.length() && i < 40; i++) {
                 JSONObject r = a.optJSONObject(i); if (r == null) continue;
                 String id = r.optString("id").replaceAll("[^A-Za-z0-9_\\-]", ""); if (id.length() == 0) continue;
+                boolean locked = r.optInt("lock") == 1;
                 String png = r.optString("png");
-                if (png.length() > 0 && png.length() < 200000) {
+                if (!locked && png.length() > 0 && png.length() < 200000) {
                     byte[] b = Base64.decode(png, Base64.DEFAULT);
                     if (b != null && b.length > 32) { FileOutputStream o = new FileOutputStream(new File(dir, id + ".png")); o.write(b); o.close(); }
-                }
-                keep.add(id);
-                slim.put(new JSONObject().put("id", id).put("n", r.optString("n").length() > 40 ? r.optString("n").substring(0, 40) : r.optString("n")).put("code", r.optString("code")).put("fmt", r.optString("fmt")));
+                    keep.add(id);
+                } else if (!locked) keep.add(id);
+                JSONObject s = new JSONObject().put("id", id).put("n", r.optString("n").length() > 40 ? r.optString("n").substring(0, 40) : r.optString("n")).put("cat", r.optString("cat")).put("lock", locked ? 1 : 0);
+                if (!locked) s.put("code", r.optString("code")).put("fmt", r.optString("fmt"));
+                slim.put(s);
             }
             File[] old = dir.listFiles();
             if (old != null) for (File f : old) { String n = f.getName(); if (n.endsWith(".png") && !keep.contains(n.substring(0, n.length() - 4))) f.delete(); }

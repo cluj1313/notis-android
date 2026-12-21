@@ -71,10 +71,10 @@ public class LoyWidget extends AppWidgetProvider {
         JSONObject r = rows.get(p);
         Themes th = Themes.of("jad");
         it.setViewVisibility(R.id.si_box, View.GONE);
-        it.setTextViewText(R.id.si_text, r.optString("n"));
+        it.setTextViewText(R.id.si_text, (r.optInt("lock") == 1 ? "🔒 " : "") + r.optString("n"));
         it.setTextColor(R.id.si_text, th.text);
         it.setTextViewTextSize(R.id.si_text, TypedValue.COMPLEX_UNIT_SP, 15);
-        it.setTextViewText(R.id.si_meta, "qr".equals(r.optString("fmt")) ? "QR" : "▮▮▮");
+        it.setTextViewText(R.id.si_meta, r.optInt("lock") == 1 ? "" : ("qr".equals(r.optString("fmt")) ? "QR" : "▮▮▮"));
         it.setTextColor(R.id.si_meta, th.mut);
         it.setOnClickFillInIntent(R.id.si_row, new Intent().putExtra("id", r.optString("id")));
         return it;

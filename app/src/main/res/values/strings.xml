@@ -106,7 +106,7 @@
     <string name="sw_desc_crm">CRM reminders and contacts.</string>
     <string name="w_loy_label">Notis · Cards</string>
     <string name="h_loy">Cards</string>
-    <string name="sw_desc_loy">Store cards, large enough to scan.</string>
+    <string name="sw_desc_loy">Store and pharmacy cards. Locked ones open with fingerprint, PIN or pattern.</string>
     <string name="loy_empty">Open Notis and unlock the vault once.</string>
     <string name="sw_home">Home</string>
     <string name="sw_firm">Business</string>

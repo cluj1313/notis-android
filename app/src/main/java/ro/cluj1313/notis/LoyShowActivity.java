@@ -1,6 +1,7 @@
 package ro.cluj1313.notis;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -20,6 +21,11 @@ public class LoyShowActivity extends Activity {
         List<JSONObject> rows = LoyWidget.rows(this);
         for (JSONObject r : rows) if (id.equals(r.optString("id"))) { row = r; break; }
         if (row == null) { finish(); return; }
+        if (row.optInt("lock") == 1) {
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+            finish();
+            return;
+        }
         setContentView(R.layout.loy_show);
         WindowManager.LayoutParams lp = getWindow().getAttributes();
         lp.screenBrightness = 1f;
